@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interview Portal</h1>
+            <p>Streamline your interview process</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showPage('login')">Login</div>
+            <div class="tab" onclick="showPage('register')">Register</div>
+            <div class="tab" onclick="showPage('dashboard')">Dashboard</div>
+            <div class="tab" onclick="showPage('schedule')">Schedule Interview</div>
+            <div class="tab" onclick="showPage('interview')">Interview Room</div>
+            <div class="tab" onclick="showPage('evaluate')">Evaluate</div>
+        </div>
+        
+        <div class="content">
+            <div id="notification" class="notification"></div>
+            
+            <!-- Login Page -->
+            <div id="login" class="page active">
+                <h2>Login to Your Account</h2>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <button onclick="login()">Login</button>
+            </div>
+            
+            <!-- Register Page -->
+            <div id="register" class="page">
+                <h2>Create an Account</h2>
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="register-role">Role</label>
+                    <select id="register-role">
+                        <option value="candidate">Candidate</option>
+                        <option value="interviewer">Interviewer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button onclick="register()">Register</button>
+            </div>
+            
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Upcoming Interviews</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>8</h3>
+                        <p>Completed Interviews</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>4</h3>
+                        <p>Pending Evaluations</p>
+                    </div>
+                </div>
+                
+                <h3>Upcoming Interviews</h3>
+                <div class="interview-list">
+                    <div class="interview-item">
+                        <h3>Frontend Developer Interview</h3>
+                        <p><strong>Candidate:</strong> John Smith</p>
+                        <p><strong>Date:</strong> June 15, 2023 at 10:00 AM</p>
+                        <button>Join Interview</button>
+                    </div>
+                    <div class="interview-item">
+                        <h3>Backend Developer Interview</h3>
+                        <p><strong>Candidate:</strong> Sarah Johnson</p>
+                        <p><strong>Date:</strong> June 16, 2023 at 2:00 PM</p>
+                        <button>Join Interview</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Schedule Interview Page -->
+            <div id="schedule" class="page">
+                <h2>Schedule New Interview</h2>
+                <div class="form-group">
+                    <label for="candidate-name">Candidate Name</label>
+                    <input type="text" id="candidate-name" placeholder="Enter candidate name">
+                </div>
+                <div class="form-group">
+                    <label for="candidate-email">Candidate Email</label>
+                    <input type="email" id="candidate-email" placeholder="Enter candidate email">
+                </div>
+                <div class="form-group">
+                    <label for="interview-date">Interview Date</label>
+                    <input type="date" id="interview-date">
+                </div>
+                <div class="form-group">
+                    <label for="interview-time">Interview Time</label>
+                    <input type="time" id="interview-time">
+                </div>
+                <div class="form-group">
+                    <label for="job-position">Job Position</label>
+                    <input type="text" id="job-position" placeholder="Enter job position">
+                </div>
+                <div class="form-group">
+                    <label for="interviewer">Interviewer</label>
+                    <select id="interviewer">
+                        <option value="interviewer1">John Doe</option>
+                        <option value="interviewer2">Jane Smith</option>
+                        <option value="interviewer3">Robert Johnson</option>
+                    </select>
+                </div>
+                <button onclick="scheduleInterview()">Schedule Interview</button>
+            </div>
+            
+            <!-- Interview Room Page -->
+            <div id="interview" class="page">
+                <h2>Interview Room</h2>
+                <div class="video-container">
+                    <p>Video Interview Simulation</p>
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button>Start Recording</button>
+                    <button class="btn-secondary">Stop Recording</button>
+                    <button class="btn-secondary">Share Screen</button>
+                </div>
+                <div class="form-group">
+                    <label for="interview-notes">Interview Notes</label>
+                    <textarea id="interview-notes" rows="5" placeholder="Take notes during the interview..."></textarea>
+                </div>
+                <button onclick="endInterview()">End Interview</button>
+            </div>
+            
+            <!-- Evaluate Page -->
+            <div id="evaluate" class="page">
+                <h2>Evaluate Candidate</h2>
+                <div class="form-group">
+                    <label for="candidate-select">Select Candidate</label>
+                    <select id="candidate-select">
+                        <option value="candidate1">John Smith - Frontend Developer</option>
+                        <option value="candidate2">Sarah Johnson - Backend Developer</option>
+                        <option value="candidate3">Michael Brown - UX Designer</option>
+                    </select>
+                </div>
+                
+                <div class="evaluation-form">
+                    <h3>Technical Skills</h3>
+                    <div class="rating">
+                        <label>Programming Knowledge:</label>
+                        <input type="radio" name="tech1" value="1"> 1
+                        <input type="radio" name="tech1" value="2"> 2
+                        <input type="radio" name="tech1" value="3"> 3
+                        <input type="radio" name="tech1" value="4"> 4
+                        <input type="radio" name="tech1" value="5"> 5
+                    </div>
+                    <div class="rating">
+                        <label>Problem Solving:</label>
+                        <input type="radio" name="tech2" value="1"> 1
+                        <input type="radio" name="tech2" value="2"> 2
+                        <input type="radio" name="tech2" value="3"> 3
+                        <input type="radio" name="tech2" value="4"> 4
+                        <input type="radio" name="tech2" value="5"> 5
+                    </div>
+                    
+                    <h3>Soft Skills</h3>
+                    <div class="rating">
+                        <label>Communication:</label>
+                        <input type="radio" name="soft1" value="1"> 1
+                        <input type="radio" name="soft1" value="2"> 2
+                        <input type="radio" name="soft1" value="3"> 3
+                        <input type="radio" name="soft1" value="4"> 4
+                        <input type="radio" name="soft1" value="5"> 5
+                    </div>
+                    <div class="rating">
+                        <label>Teamwork:</label>
+                        <input type="radio" name="soft2" value="1"> 1
+                        <input type="radio" name="soft2" value="2"> 2
+                        <input type="radio" name="soft2" value="3"> 3
+                        <input type="radio" name="soft2" value="4"> 4
+                        <input type="radio" name="soft2" value="5"> 5
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="overall-comments">Overall Comments</label>
+                        <textarea id="overall-comments" rows="4" placeholder="Provide your overall feedback..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recommendation">Recommendation</label>
+                        <select id="recommendation">
+                            <option value="hire">Hire</option>
+                            <option value="consider">Consider</option>
+                            <option value="reject">Reject</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="submitEvaluation()">Submit Evaluation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+       
+</body>
+</html>
